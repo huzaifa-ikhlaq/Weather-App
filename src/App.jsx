@@ -1,39 +1,4 @@
-// import React, { useState, useEffect } from 'react'
-
-// const App = () => {
-//     const [users, setUsers] = useState([])
-
-//     const fetchData = async () => {
-//         const res = await fetch('https://api.escuelajs.co/api/v1/users', { method: 'GET' })
-//         const data = await res.json();
-//         setUsers(data)
-//     }
-
-//     useEffect(() => {
-//         fetchData()
-//     }, [])
-
-//     return (
-//         <div>
-//             {(users && users.length > 0) ? users.map((user) => {
-//                 return (
-//                     <div key={user.id}>
-//                         <h2>{user.name}</h2>
-//                         <p>{user.email}</p>
-//                         <p>{user.phone}</p>
-//                         <br />
-//                         <br />
-//                     </div>
-//                 )
-//             }) : 'No users'}
-//         </div>
-//     )
-// }
-
-// export default App
 import { useState, useEffect } from 'react'
-
-
 
 export default function App() {
 
@@ -55,7 +20,7 @@ export default function App() {
         try {
             const fetchData = await fetch(`https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${apiKey}&units=${units}`)
 
-            // if (!fetchData.ok) throw new Error(" City not found!");
+            if (!fetchData.ok) throw new Error(" City not found!");
 
             const data = await fetchData.json()
             setWeather(data)
